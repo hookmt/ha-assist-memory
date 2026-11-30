@@ -20,6 +20,10 @@ W instalacji autora Alexa zapisała dwa scenariusze dla różnych pomieszczeń, 
 
 Baza znajduje się na HAOS, ale jej aktywne wpisy trafiają do dostawcy modelu podczas rozmowy. Proste filtry nie zapewniają pełnej ochrony sekretów ani rozpoznawania osoby mówiącej. Model może błędnie zastosować zasadę. Aktywny blok ma limit 8000 znaków, a wybieranie właściwych wpisów po jego przekroczeniu nie jest jeszcze zagwarantowane. Aktualizacja integracji DeepSeek może nadpisać poprawkę.
 
+## Przykładowe zasady ogólne
+
+[Zasady dotyczące pomieszczeń i dat](docs/przykladowe_zasady.md) można świadomie dopasować i zapisać w pamięci. Zasada dat pozostaje eksperymentalna.
+
 ## Dokumenty
 
 - [Architektura i dokładny opis modyfikacji](docs/DESIGN.md)

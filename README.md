@@ -24,6 +24,10 @@ The active context has an 8,000-character limit. Above it the integration report
 
 **No production installation or automatic update is provided.** The manual document explains the experimental steps, assumptions, backup and rollback; the exact end-to-end procedure has not been verified on a clean system. The assistant-facing tools and prompts are currently Polish and system-specific assumptions remain. Review the code before use.
 
+## Example general rules
+
+[Read the example rules](docs/example_general_rules.md) for room context and relative dates. They are opt-in examples; the date rule is experimental.
+
 ## Repository contents
 
 - `patches/deepseek-1.9.0.patch`: modifications to upstream integration files.
