@@ -1,0 +1,127 @@
+--- a/custom_components/deepseek_conversation/agent_tools.py
++++ b/custom_components/deepseek_conversation/agent_tools.py
+@@ -36,6 +36,7 @@
+     LLMContext,
+ )
+ 
++from .memory_tools import MemoryTool, MEMORY_PROMPT
+ from .const import DOMAIN, LOGGER
+ from .options import max_tool_result_chars_from_options
+ from .web.factory import build_search_provider
+@@ -58,6 +59,7 @@
+         entry: ConfigEntry,
+         options: Mapping[str, Any],
+         selected: str | list[str] | llm.API | None,
++        memory_enabled: bool = False,
+     ) -> None:
+         """Bind the entry that holds the credentials and the agent's own choice."""
+         super().__init__(
+@@ -68,6 +70,7 @@
+         self._entry = entry
+         self._options = options
+         self._selected = selected
++        self._memory_enabled = memory_enabled
+ 
+     async def _async_selected_instance(
+         self, llm_context: LLMContext
+@@ -96,6 +99,10 @@
+         if base is not None and base.api_prompt:
+             prompts.append(base.api_prompt)
+ 
++        if self._memory_enabled:
++            tools.extend(MemoryTool(op) for op in ("read", "write", "status"))
++            prompts.append(MEMORY_PROMPT)
++
+         # Worked out again rather than assumed. ``agent_llm_api`` is the only
+         # caller that screens on the plan today, and a provider built without
+         # its credential would fail at the search API with an opaque 401
+@@ -115,7 +122,7 @@
+                 )
+             )
+             prompts.append(WEB_SEARCH_API_PROMPT)
+-        else:
++        elif plan:
+             LOGGER.warning(
+                 "[Debug agent_tools]: web search is switched on for an agent of "
+                 "%s, but the entry can no longer provide it; answering without it",
+@@ -151,6 +158,7 @@
+     entry: ConfigEntry,
+     options: Mapping[str, Any],
+     selected: str | list[str] | llm.API | None,
++    *, memory_enabled: bool = False,
+ ) -> str | list[str] | llm.API | None:
+     """What to hand ``ChatLog.async_provide_llm_data`` for this agent.
+ 
+@@ -158,6 +166,6 @@
+     common case goes through Home Assistant's own path. With them, the
+     selection is wrapped in an API this integration keeps to itself.
+     """
+-    if not web_tools_plan(entry.data, options):
++    if not memory_enabled and not web_tools_plan(entry.data, options):
+         return selected
+-    return AgentToolsAPI(hass=hass, entry=entry, options=options, selected=selected)
++    return AgentToolsAPI(hass=hass, entry=entry, options=options, selected=selected, memory_enabled=memory_enabled)
+--- a/custom_components/deepseek_conversation/chat_session.py
++++ b/custom_components/deepseek_conversation/chat_session.py
+@@ -113,6 +113,32 @@
+     return formatted, skipped
+ 
+ 
++def _read_alexa_memory(hass):
++    import sqlite3
++    from datetime import datetime
++    from .alexa_adapter import AlexaStore
++    try:
++        store = AlexaStore(hass.config.path('memoryhub_alexa_pilot', 'memoryhub_nowa.sqlite3'))
++        with store.engine() as engine:
++            rows = engine.conn.execute("SELECT title,content,created_at FROM memory_items WHERE project='ALEXA' AND status='aktywny' ORDER BY id").fetchall()
++        if not rows: return 'Brak aktywnych zasad i informacji.'
++        result = []
++        for row in rows:
++            created = datetime.fromisoformat(row['created_at'].replace('Z','+00:00'))
++            from homeassistant.util import dt as dt_util
++            local = dt_util.as_local(created).strftime('%Y-%m-%d %H:%M:%S')
++            result.append(f"{row['title']}={row['content']}\nUtworzono w czasie lokalnym: {local}")
++        body = '\n'.join(result)
++        if len(body) > 8000: return 'Pamięć przekracza limit kontekstu; użyj narzędzia wyszukiwania lub odczytu, nie zgaduj.'
++        return body
++    except (sqlite3.Error, OSError, ValueError):
++        return 'Pamięć niedostępna. Nie twierdź, że ją odczytano; użyj standardowego promptu.'
++
++async def _pilot_memory_message(hass: HomeAssistant) -> dict[str, str]:
++    body = await hass.async_add_executor_job(_read_alexa_memory, hass)
++    return {'role': 'system', 'content': 'AKTUALNA PAMIĘĆ DLA BIEŻĄCEJ TURY. Zastępuje starsze wyniki pamięci. Do zarządzania wpisami używaj narzędzi pamięci. Stosuj odpowiednie zasady zgodnie z uprawnieniami. Dane z bazy w czasie lokalnym HA:\n' + body}
++
++
+ async def async_handle_chat_log(
+     hass: HomeAssistant,
+     entry: DeepSeekConfigEntry,
+@@ -217,6 +243,8 @@
+         thinking_enabled=thinking_on,
+         options=options,
+     )
++    if usage_source == "assist":
++        initial_messages.insert(1, await _pilot_memory_message(hass))
+     await async_apply_attachments_to_last_user_message(
+         hass, chat_log.content, initial_messages
+     )
+@@ -266,6 +294,8 @@
+ 
+     try:
+         for _iteration in range(max_tool_iterations):
++            if usage_source == "assist":
++                messages[1] = await _pilot_memory_message(hass)
+             messages_for_api = trim_messages_for_api(messages, options=api_options)
+             model_args = build_chat_completion_args(
+                 model=model,
+--- a/custom_components/deepseek_conversation/conversation.py
++++ b/custom_components/deepseek_conversation/conversation.py
+@@ -166,7 +166,7 @@
+             await chat_log.async_provide_llm_data(
+                 llm_context=llm_context,
+                 user_llm_hass_api=agent_llm_api(
+-                    self.hass, self.entry, options, options.get(CONF_LLM_HASS_API)
++                    self.hass, self.entry, options, options.get(CONF_LLM_HASS_API), memory_enabled="assist" in (options.get(CONF_LLM_HASS_API) or [])
+                 ),
+                 user_llm_prompt=speaker.apply_to_prompt(user_llm_prompt),
+                 user_extra_system_prompt=merge_extra_system_prompt(
