@@ -10,15 +10,15 @@ Przykładowo można zapisać osobne scenariusze „dobranoc” dla dwóch pomies
 
 ## Co zmieniono w DeepSeek Conversation
 
-Poprawka dotyczy wersji **1.9.0**, tagu `1.9.0` i commitu `f1b3380724ac00cbb9863322ade91269d534f480`. Zmienia `agent_tools.py`, `conversation.py` i `chat_session.py`, aby udostępnić narzędzia pamięci i podawać aktualne aktywne wpisy przed turą Assist oraz pomiędzy wywołaniami narzędzi. Trzy dodatkowe moduły obsługują bazę, historię zmian i narzędzia rozmowy. Zadania AI Task nie otrzymują tego bloku pamięci.
+Poprawka dotyczy wersji **1.9.0**, tagu `1.9.0` i commitu `f1b3380724ac00cbb9863322ade91269d534f480`. Zmienia `agent_tools.py`, `conversation.py` i `chat_session.py`, aby udostępnić narzędzia pamięci i podawać aktualne aktywne wpisy przed turą Assist oraz pomiędzy wywołaniami narzędzi. Cztery dodatkowe moduły obsługują bazę, historię zmian, narzędzia rozmowy i eksperymentalny dobór wpisów. Zadania AI Task nie otrzymują tego bloku pamięci.
 
-Wpisy mają typ, na przykład zasadę, notatkę lub scenariusz, oraz mogą należeć do wielu działów. Są to znaczniki ułatwiające porządkowanie, a nie osobne bazy. Istnieje też widok w Home Assistant dla instalacji autora, lecz nie został przygotowany jako uniwersalny element tego repozytorium.
+Wpisy mają typ, na przykład zasadę, notatkę lub scenariusz, oraz mogą należeć do wielu działów. Są to znaczniki, a nie osobne bazy. Powyżej limitu dział ogólne wskazuje zasady stale uwzględniane w paczce, jeśli się mieszczą. Istnieje też widok w Home Assistant dla instalacji autora, lecz nie został przygotowany jako uniwersalny element tego repozytorium.
 
 ## Co sprawdzono i czego jeszcze nie
 
 W instalacji autora Alexa zapisała dwa scenariusze dla różnych pomieszczeń, przypisała je do działów i zmieniła jeden z zachowaniem historii. Autor potwierdził prawidłowe wykonanie scenariusza w salonie. Zmieniona wersja scenariusza sypialni nadal wymaga osobnego testu. Syntetycznie sprawdzono obsługę bazy, działów, historii i konfliktów wersji. Nie przeprowadzono pełnej instalacji na czystym, niezależnym systemie ani rzeczywistego odtwarzania produkcyjnej bazy.
 
-Baza znajduje się na HAOS, ale jej aktywne wpisy trafiają do dostawcy modelu podczas rozmowy. Proste filtry nie zapewniają pełnej ochrony sekretów ani rozpoznawania osoby mówiącej. Model może błędnie zastosować zasadę. Aktywny blok ma limit 8000 znaków, a wybieranie właściwych wpisów po jego przekroczeniu nie jest jeszcze zagwarantowane. Aktualizacja integracji DeepSeek może nadpisać poprawkę.
+Baza znajduje się na HAOS, ale jej aktywne wpisy trafiają do dostawcy modelu podczas rozmowy. Proste filtry nie zapewniają pełnej ochrony sekretów ani rozpoznawania osoby mówiącej. Model może błędnie zastosować zasadę. Blok pamięci ma limit 8000 znaków. Gdy cała pamięć się nie mieści, selektor próbuje przekazać zasady ogólne, wszystkie wyniki wyszukiwania po słowach z trzech ostatnich wypowiedzi oraz spis pozostałych tytułów, jeśli jest miejsce. Synonimy mogą nie pasować, a zbyt wiele trafień może przekroczyć limit. Odczyt i zastosowanie właściwego wpisu przez model nie są gwarantowane. Aktualizacja integracji DeepSeek może nadpisać poprawkę.
 
 ## Przykładowe zasady ogólne
 

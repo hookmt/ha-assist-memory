@@ -13,7 +13,7 @@
 
 1. Pobierz to repozytorium oraz oryginalne repozytorium integracji DeepSeek w wersji `1.9.0` do katalogu roboczego poza żywym `/config`. W poniższych poleceniach `MEMORY_REPO` oznacza ścieżkę do tego projektu, a `UPSTREAM_COPY` do kopii integracji. Zastąp je właściwymi ścieżkami w swoim systemie.
 2. Przejdź do katalogu kopii integracji. W terminalu obsługującym poniższą składnię uruchom `git apply --check "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. Jeśli pojawi się błąd, przerwij. Nie wymuszaj poprawki dla innej wersji.
-3. Uruchom `git apply "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. Następnie skopiuj trzy pliki `.py` z naszego katalogu `modules/` do `custom_components/deepseek_conversation/` w kopii integracji.
+3. Uruchom `git apply "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. Następnie skopiuj cztery pliki `.py` z naszego katalogu `modules/` do `custom_components/deepseek_conversation/` w kopii integracji.
 4. Przejrzyj zmiany. Pamięć jest dodawana warunkowo dla wybranej przez integrację usługi HA Assist API; konfiguracja na innym systemie wymaga sprawdzenia. To nie jest osobny dodatek HACS.
 5. W katalogu tego projektu wykonaj `python tests/test_store.py` oraz `python -m compileall -q modules`. Pierwsze polecenie bada sztuczną bazę, drugie składnię modułów. Żadne nie sprawdza jeszcze działania HA ani modelu.
 

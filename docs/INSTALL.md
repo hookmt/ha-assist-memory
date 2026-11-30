@@ -13,7 +13,7 @@
 
 1. Download this repository and the upstream DeepSeek Conversation repository at tag `1.9.0` to a working directory that is not the live HA directory. These examples use shell variables `MEMORY_REPO` and `UPSTREAM_COPY` for those directories; replace them with actual paths for your system.
 2. From the upstream copy, run `git apply --check "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. If this fails, stop. Do not force the patch onto a different version.
-3. Run `git apply "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. Copy the three `.py` files in `modules/` into `custom_components/deepseek_conversation/` in the working copy. Do not copy any actual database or credentials.
+3. Run `git apply "$MEMORY_REPO/patches/deepseek-1.9.0.patch"`. Copy the four `.py` files in `modules/` into `custom_components/deepseek_conversation/` in the working copy. Do not copy any actual database or credentials.
 4. Review the resulting changes. This prototype exposes memory tools only when the integration's selected HA API includes `assist`; exact configuration compatibility is not yet proven. It is not an independent HACS integration and uses the upstream integration's domain.
 5. Run `python tests/test_store.py` from this repository. A pass checks only the synthetic adapter test. Run `python -m compileall -q modules` for syntax. Neither verifies your HA or provider.
 

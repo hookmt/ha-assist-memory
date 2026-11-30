@@ -14,13 +14,13 @@ Assist can respond and control devices but its conversation history is not durab
 - The custom code reads active entries before each Assist turn and refreshes the block between tool iterations. The three memory tools can list/read, create/update and withdraw/restore entries.
 - A patch modifies upstream `agent_tools.py`, `conversation.py` and `chat_session.py`. Additional modules implement the store and the tools. This experiment targets **DeepSeek Conversation 1.9.0**, upstream tag `1.9.0`, commit `f1b3380724ac00cbb9863322ade91269d534f480`.
 - Memory is local, but the active context is sent to the configured model provider. It is not a local-only AI solution. A model can misinterpret or incorrectly apply a rule.
-- Entries can be `zasada` (rule), `notatka` (note), `scenariusz` (scenario) or `informacja` (information). The initial categories and tool descriptions are in Polish. Categories organise entries; they do **not** yet select which memories enter the context.
+- Entries can be `zasada` (rule), `notatka` (note), `scenariusz` (scenario) or `informacja` (information). The initial categories and tool descriptions are in Polish. The `ogolne` category marks general entries to include in the context when the size limit is exceeded; other categories organise entries.
 
 ## Status and risks
 
 In the author's home, voice-created room-specific scenarios were stored, edited and indexed; the author confirmed that one living-room scenario executed as intended. A second scenario was revised after a device-state condition could not be resolved; its revised execution is not confirmed. Synthetic tests cover the adapter, categories, revision conflicts and history. This is not proof of compatibility with another installation.
 
-The active context has an 8,000-character limit. Above it the integration reports that the block is too large and instructs the model to use memory tools; automatic retrieval is not guaranteed. Memory is passed as model instructions, so stored content can influence actions within the assistant's existing permissions. The basic secret checks are heuristic, not an access-control boundary. Database backup, restoration, device availability, memory conflicts and model behaviour need further testing. Updating DeepSeek Conversation can overwrite the patch.
+The memory block has an 8,000-character limit. When all entries do not fit, the experimental selector includes general rules and FTS matches to the last three user messages, plus an index of other titles if it fits. If matches or the index overflow, it reports the limitation. FTS may miss synonyms and broad queries can overflow; retrieval and correct use by the model are not guaranteed. Memory is passed as model instructions, so stored content can influence actions within the assistant's existing permissions. The basic secret checks are heuristic, not an access-control boundary. Database backup, restoration, device availability, memory conflicts and model behaviour need further testing. Updating DeepSeek Conversation can overwrite the patch.
 
 **No production installation or automatic update is provided.** The manual document explains the experimental steps, assumptions, backup and rollback; the exact end-to-end procedure has not been verified on a clean system. The assistant-facing tools and prompts are currently Polish and system-specific assumptions remain. Review the code before use.
 
@@ -31,7 +31,7 @@ The active context has an 8,000-character limit. Above it the integration report
 ## Repository contents
 
 - `patches/deepseek-1.9.0.patch`: modifications to upstream integration files.
-- `modules/`: the three additional Python modules.
+- `modules/`: four additional Python modules, including the experimental selector.
 - `tests/`: standalone synthetic database test.
 - `docs/`: architecture, testing results and an experimental manual procedure.
 
