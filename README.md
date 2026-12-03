@@ -12,7 +12,7 @@ This project helps the assistant **save rules, information and scenarios for lat
 - **Household rules and notes.** Keep information and agreements that may be useful in future conversations.
 - **Change your mind.** Ask the assistant to update or withdraw an entry when your needs change. The database keeps a revision history.
 
-In the author's home, saving and editing scenarios was tested and one scenario was confirmed to work. This is **an early prototype**, not a ready-made add-on or a guarantee of correct behavior in another installation. It requires adaptation and testing. Reminders stay in the existing reminder system, not in this memory.
+In the author's home, saving and editing scenarios was tested. The author confirms that the “good night” scenario works in several rooms, and that asking to play on WiiM first switches on the Denon receiver. This is **an early prototype**, not a ready-made add-on or a guarantee of correct behavior in another installation. It requires adaptation and testing. Reminders stay in the existing reminder system, not in this memory.
 
 The database is local, but active memory information is sent to the configured model provider during a conversation. The assistant may misunderstand or misapply an entry, so important rules and actions need checking.
 
@@ -34,7 +34,7 @@ Assist can respond and control devices but its conversation history is not durab
 
 ## Status and risks
 
-In the author's home, voice-created room-specific scenarios were stored, edited and indexed; the author confirmed that one living-room scenario executed as intended. A second scenario was revised after a device-state condition could not be resolved; its revised execution is not confirmed. Synthetic tests cover the adapter, categories, revision conflicts and history. This is not proof of compatibility with another installation.
+In the author's home, voice-created room-specific scenarios were stored, edited and indexed. The author confirms that “good night” works in several rooms and that a request to play on WiiM first switches on the Denon receiver. Synthetic tests cover the adapter, categories, revision conflicts and history. This is not proof of compatibility with another installation.
 
 The memory block has an 8,000-character limit. When all entries do not fit, the experimental selector includes general rules and FTS matches to the last three user messages, plus an index of other titles if it fits. If matches or the index overflow, it reports the limitation. FTS may miss synonyms and broad queries can overflow; retrieval and correct use by the model are not guaranteed. Memory is passed as model instructions, so stored content can influence actions within the assistant's existing permissions. The basic secret checks are heuristic, not an access-control boundary. Database backup, restoration, device availability, memory conflicts and model behaviour need further testing. Updating DeepSeek Conversation can overwrite the patch.
 

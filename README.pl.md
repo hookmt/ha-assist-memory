@@ -12,7 +12,7 @@ Ten projekt pomaga asystentowi **zapisywać zasady, informacje i scenariusze na 
 - **Domowe zasady i wskazówki.** Zachowaj informacje i ustalenia, które mogą się przydać w kolejnych rozmowach.
 - **Zmiana zdania.** Jeśli potrzeby się zmienią, poproś o aktualizację albo wycofanie wpisu. Baza zachowuje historię zmian.
 
-W domu autora sprawdzono zapis i edycję scenariuszy, a wykonanie jednego z nich zostało potwierdzone. To **wczesny prototyp**, nie gotowy dodatek ani gwarancja prawidłowego działania w innej instalacji. Wymaga dostosowania i testów. Przypomnienia pozostają w dotychczasowym systemie, a nie w pamięci.
+W domu autora sprawdzono zapis i edycję scenariuszy. Autor potwierdza, że „dobranoc” działa w kilku pomieszczeniach, a polecenie odtwarzania na WiiM najpierw włącza amplituner Denon. To **wczesny prototyp**, nie gotowy dodatek ani gwarancja prawidłowego działania w innej instalacji. Wymaga dostosowania i testów. Przypomnienia pozostają w dotychczasowym systemie, a nie w pamięci.
 
 Baza jest lokalna, ale aktywne informacje z pamięci są przekazywane skonfigurowanemu dostawcy modelu podczas rozmowy. Asystent może błędnie zrozumieć lub zastosować zapis, dlatego ważne zasady i działania trzeba sprawdzać.
 
@@ -22,7 +22,7 @@ To wczesny prototyp trwałej pamięci dla asystenta głosowego Home Assistant, k
 
 Asystent potrafi rozmawiać i obsługiwać dom, ale jego kontekst rozmowy jest ograniczony. Prototyp zapisuje w lokalnej bazie SQLite zasady, notatki i scenariusze. Użytkownik może poprosić o ich zapisanie, odczytanie, zmianę, wycofanie lub przywrócenie. Przypomnienia i zaplanowane działania pozostają w dotychczasowym systemie przypomnień.
 
-Przykładowo można zapisać osobne scenariusze „dobranoc” dla dwóch pomieszczeń. W domu autora scenariusz w salonie został wykonany zgodnie z oczekiwaniem; nie jest to gwarancja, że model dobrze rozpozna każdy warunek lub urządzenie w innym domu.
+Przykładowo można zapisać osobne scenariusze „dobranoc” dla dwóch pomieszczeń. W domu autora scenariusz działa w kilku pomieszczeniach; nie jest to gwarancja, że model dobrze rozpozna każdy warunek lub urządzenie w innym domu.
 
 ## Co zmieniono w DeepSeek Conversation
 
@@ -32,7 +32,7 @@ Wpisy mają typ, na przykład zasadę, notatkę lub scenariusz, oraz mogą nale�
 
 ## Co sprawdzono i czego jeszcze nie
 
-W instalacji autora Alexa zapisała dwa scenariusze dla różnych pomieszczeń, przypisała je do działów i zmieniła jeden z zachowaniem historii. Autor potwierdził prawidłowe wykonanie scenariusza w salonie. Zmieniona wersja scenariusza sypialni nadal wymaga osobnego testu. Syntetycznie sprawdzono obsługę bazy, działów, historii i konfliktów wersji. Nie przeprowadzono pełnej instalacji na czystym, niezależnym systemie ani rzeczywistego odtwarzania produkcyjnej bazy.
+W instalacji autora Alexa zapisała scenariusze dla różnych pomieszczeń, przypisała je do działów i zmieniła jeden z zachowaniem historii. Autor potwierdza, że „dobranoc” działa w kilku pomieszczeniach, a polecenie odtwarzania na WiiM najpierw włącza amplituner Denon. Syntetycznie sprawdzono obsługę bazy, działów, historii i konfliktów wersji. Nie przeprowadzono pełnej instalacji na czystym, niezależnym systemie ani rzeczywistego odtwarzania produkcyjnej bazy.
 
 Baza znajduje się na HAOS, ale jej aktywne wpisy trafiają do dostawcy modelu podczas rozmowy. Proste filtry nie zapewniają pełnej ochrony sekretów ani rozpoznawania osoby mówiącej. Model może błędnie zastosować zasadę. Blok pamięci ma limit 8000 znaków. Gdy cała pamięć się nie mieści, selektor próbuje przekazać zasady ogólne, wszystkie wyniki wyszukiwania po słowach z trzech ostatnich wypowiedzi oraz spis pozostałych tytułów, jeśli jest miejsce. Synonimy mogą nie pasować, a zbyt wiele trafień może przekroczyć limit. Odczyt i zastosowanie właściwego wpisu przez model nie są gwarantowane. Aktualizacja integracji DeepSeek może nadpisać poprawkę.
 
