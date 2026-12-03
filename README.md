@@ -1,5 +1,21 @@
 # Memory for Home Assistant Assist (experimental)
 
+### Help your voice assistant remember how you use your home
+
+You talk to your Home Assistant voice assistant and agree what should happen when you say “good night”. Later, you want to change that routine or create another one for a different room.
+
+This project helps the assistant **save rules, information and scenarios for later**. You can ask it to recall, change, withdraw or restore an entry, so you do not have to explain everything again each time.
+
+### What can you use it for?
+
+- **Room-specific scenarios.** Save separate “good night” scenarios for the living room and bedroom. The assistant can use the appropriate entry if it correctly recognizes the context and available devices.
+- **Household rules and notes.** Keep information and agreements that may be useful in future conversations.
+- **Change your mind.** Ask the assistant to update or withdraw an entry when your needs change. The database keeps a revision history.
+
+In the author's home, saving and editing scenarios was tested and one scenario was confirmed to work. This is **an early prototype**, not a ready-made add-on or a guarantee of correct behavior in another installation. It requires adaptation and testing. Reminders stay in the existing reminder system, not in this memory.
+
+The database is local, but active memory information is sent to the configured model provider during a conversation. The assistant may misunderstand or misapply an entry, so important rules and actions need checking.
+
 An early prototype of persistent, editable memory for a Home Assistant voice assistant using the community [DeepSeek Conversation integration](https://github.com/leofleischmann/Homeassistant-Deepseek-Integration). It is intended for discussion and testing with the upstream maintainer. This is not an upstream feature, a HACS package, or a production-ready installer.
 
 **[Polska wersja](README.pl.md) · [Design and integration changes](docs/DESIGN.md) · [Test and known limitations](docs/TESTING.md) · [Manual experiment](docs/INSTALL.md) · [AI-assisted setup](AGENT_SETUP.md)**

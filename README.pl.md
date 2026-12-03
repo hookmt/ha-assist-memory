@@ -1,5 +1,21 @@
 # Pamięć dla asystenta Home Assistant (projekt eksperymentalny)
 
+### Twój asystent głosowy może zapamiętać, jak lubisz korzystać z domu
+
+Rozmawiasz ze swoim asystentem Home Assistanta i ustalacie, co ma się wydarzyć, kiedy powiesz „dobranoc”. Chcesz później zmienić ten scenariusz albo stworzyć inny dla drugiego pomieszczenia.
+
+Ten projekt pomaga asystentowi **zapisywać zasady, informacje i scenariusze na później**. Możesz o nie zapytać, poprosić o zmianę, wycofanie lub przywrócenie. Dzięki temu nie musisz za każdym razem tłumaczyć wszystkiego od początku.
+
+### Do czego może się przydać?
+
+- **Scenariusze dla pomieszczeń.** Poproś o zapisanie osobnych wersji „dobranoc” dla salonu i sypialni. Asystent może później wykorzystać właściwy zapis, jeśli poprawnie rozpozna kontekst i dostępne urządzenia.
+- **Domowe zasady i wskazówki.** Zachowaj informacje i ustalenia, które mogą się przydać w kolejnych rozmowach.
+- **Zmiana zdania.** Jeśli potrzeby się zmienią, poproś o aktualizację albo wycofanie wpisu. Baza zachowuje historię zmian.
+
+W domu autora sprawdzono zapis i edycję scenariuszy, a wykonanie jednego z nich zostało potwierdzone. To **wczesny prototyp**, nie gotowy dodatek ani gwarancja prawidłowego działania w innej instalacji. Wymaga dostosowania i testów. Przypomnienia pozostają w dotychczasowym systemie, a nie w pamięci.
+
+Baza jest lokalna, ale aktywne informacje z pamięci są przekazywane skonfigurowanemu dostawcy modelu podczas rozmowy. Asystent może błędnie zrozumieć lub zastosować zapis, dlatego ważne zasady i działania trzeba sprawdzać.
+
 To wczesny prototyp trwałej pamięci dla asystenta głosowego Home Assistant, korzystającego z niezależnej [integracji DeepSeek Conversation](https://github.com/leofleischmann/Homeassistant-Deepseek-Integration). Repozytorium przygotowano do rozmowy i testów z autorem integracji. Nie jest to jej oficjalna funkcja, gotowy dodatek HACS ani uniwersalny instalator.
 
 ## Po co powstał
